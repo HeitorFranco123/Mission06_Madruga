@@ -1,0 +1,41 @@
+@model IEnumerable<Mission06_Madruga.Models.Movie>
+
+@{
+    ViewData["Title"] = "Movie List";
+}
+
+<h1 class="mb-3">Movie List</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Add a Movie</a>
+</p>
+
+<table class="table table-striped table-bordered align-middle">
+    <thead>
+        <tr>
+            <th>Category</th>
+            <th>Title</th>
+            <th>Year</th>
+            <th>Director</th>
+            <th>Rating</th>
+            <th>Edited</th>
+            <th>Lent To</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var m in Model)
+    {
+        <tr>
+            <td>@(m.Category?.Name ?? "")</td>
+            <td>@m.Title</td>
+            <td>@m.Year</td>
+            <td>@m.Director</td>
+            <td>@(m.Rating == Rating.PG13 ? "PG-13" : m.Rating.ToString())</td>
+            <td>@(m.Edited.HasValue ? (m.Edited.Value ? "Yes" : "No") : "")</td>
+            <td>@m.LentTo</td>
+            <td>@m.Notes</td>
+        </tr>
+    }
+    </tbody>
+</table>
